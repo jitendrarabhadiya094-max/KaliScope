@@ -52,3 +52,12 @@ After a dashboard scan, run:
     python scanner/create_report.py
 
 The timestamped report is saved in the reports folder.
+
+## Check one authorized host
+
+Run the ping-based reachability check for one localhost or private IPv4 address:
+
+    python scanner/host_discovery.py 10.0.2.15
+
+A missing ping reply does not prove that a host is offline; it may block ping.
+Only check devices you own or have explicit permission to test.
