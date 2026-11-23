@@ -34,7 +34,7 @@ def main():
     ]
 
     with report_path.open("w", encoding="utf-8") as file:
-        file.write("NetShield Scan Report\n")
+        file.write("KaliScope Scan Report\n")
         file.write("=====================\n")
         file.write(f"Scan time: {latest_scan_time}\n")
         file.write(f"Target(s): {', '.join(targets)}\n\n")

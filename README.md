@@ -1,4 +1,4 @@
-# NetShield
+# KaliScope
 
 A beginner-friendly Python project for checking selected TCP ports on localhost or one authorized private IPv4 host.
 

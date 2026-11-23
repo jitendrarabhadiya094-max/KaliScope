@@ -1,12 +1,12 @@
-# NetShield – Network Security Scanner
+# KaliScope – Network Security Scanner
 
 ## Project Summary
 
-NetShield is a beginner-friendly Python project for checking the reachability of one authorized host and scanning selected TCP ports. It provides a local Flask dashboard, records dashboard scan results in a CSV file, and creates a text report from the latest scan.
+KaliScope is a beginner-friendly Python project for checking the reachability of one authorized host and scanning selected TCP ports. It provides a local Flask dashboard, records dashboard scan results in a CSV file, and creates a text report from the latest scan.
 
 ## Problem Statement
 
-Administrators and learners need a simple way to understand whether a host responds to ping and whether selected TCP ports accept connections. NetShield demonstrates these basic checks in a controlled, authorized setting.
+Administrators and learners need a simple way to understand whether a host responds to ping and whether selected TCP ports accept connections. KaliScope demonstrates these basic checks in a controlled, authorized setting.
 
 ## Objectives
 
@@ -40,7 +40,7 @@ The tools accept localhost or one private IPv4 address at a time. They do not sc
 ## How It Works
 
 1. The user enters one IPv4 target and a space-separated list of ports in the dashboard.
-2. NetShield accepts only localhost or a private IPv4 address.
+2. KaliScope accepts only localhost or a private IPv4 address.
 3. It validates that each port is between 1 and 65535 and limits each scan to 20 ports.
 4. The scanner attempts a TCP connection to each selected port.
 5. The dashboard displays each result and appends it to the CSV log.
@@ -64,4 +64,4 @@ The tools accept localhost or one private IPv4 address at a time. They do not sc
 
 ## Conclusion
 
-NetShield demonstrates basic host reachability checks and TCP port scanning using Python. It includes input validation, local logging, a dashboard, and a simple report generator. It is intended for learning and authorized testing only.
+KaliScope demonstrates basic host reachability checks and TCP port scanning using Python. It includes input validation, local logging, a dashboard, and a simple report generator. It is intended for learning and authorized testing only.

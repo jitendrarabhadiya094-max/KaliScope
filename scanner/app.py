@@ -23,7 +23,7 @@ PAGE = """
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>NetShield</title>
+    <title>KaliScope</title>
     <style>
         body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
         label { display: inline-block; min-width: 150px; margin: 8px 0; }
@@ -38,7 +38,7 @@ PAGE = """
     </style>
 </head>
 <body>
-    <h1>NetShield</h1>
+    <h1>KaliScope</h1>
     <p>Scan one authorized host and selected TCP ports.</p>
     <p>Only scan devices you own or have explicit permission to test.</p>
 
