@@ -1,0 +1,8 @@
+# Python virtual environment and cache
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated scan data and reports
+logs/scan_results.csv
+reports/scan_report_*.txt
