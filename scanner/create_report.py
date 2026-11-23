@@ -23,6 +23,7 @@ def main():
     latest_results = [
         row for row in rows if row["scan_time"] == latest_scan_time
     ]
+    targets = sorted({row["host"] for row in latest_results})
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     report_name = datetime.now().strftime("scan_report_%Y%m%d_%H%M%S_%f.txt")
@@ -36,7 +37,7 @@ def main():
         file.write("NetShield Scan Report\n")
         file.write("=====================\n")
         file.write(f"Scan time: {latest_scan_time}\n")
-        file.write("Target: localhost (127.0.0.1)\n\n")
+        file.write(f"Target(s): {', '.join(targets)}\n\n")
         file.write(f"Ports checked: {len(latest_results)}\n")
         file.write(f"Open ports: {len(open_ports)}\n\n")
         file.write("Results:\n")

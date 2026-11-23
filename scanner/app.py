@@ -1,4 +1,5 @@
 import csv
+import ipaddress
 from datetime import datetime
 from pathlib import Path
 
@@ -10,6 +11,12 @@ app = Flask(__name__)
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 LOG_FILE = PROJECT_DIR / "logs" / "scan_results.csv"
 
+PRIVATE_NETWORKS = [
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.168.0.0/16"),
+]
+
 PAGE = """
 <!doctype html>
 <html lang="en">
@@ -19,6 +26,7 @@ PAGE = """
     <title>NetShield</title>
     <style>
         body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
+        label { display: inline-block; min-width: 150px; margin: 8px 0; }
         input { padding: 8px; width: 240px; }
         button { padding: 9px 14px; cursor: pointer; }
         table { border-collapse: collapse; width: 100%; margin-top: 20px; }
@@ -31,14 +39,21 @@ PAGE = """
 </head>
 <body>
     <h1>NetShield</h1>
-    <p>Localhost TCP port scan results (127.0.0.1)</p>
+    <p>Scan one authorized host and selected TCP ports.</p>
+    <p>Only scan devices you own or have explicit permission to test.</p>
 
     <form action="/scan" method="post">
-        <label for="ports">Ports (space-separated):</label>
-        <input id="ports" name="ports" value="{{ ports_input }}">
+        <div>
+            <label for="target">Private IPv4 target:</label>
+            <input id="target" name="target" value="{{ target_input }}">
+        </div>
+        <div>
+            <label for="ports">Ports (space-separated):</label>
+            <input id="ports" name="ports" value="{{ ports_input }}">
+        </div>
         <button type="submit">Run scan</button>
     </form>
-    <p>Example: 22 80 443 5000. Maximum 20 ports per scan.</p>
+    <p>Example target: 127.0.0.1. Example ports: 22 80 443 5000. Maximum 20 ports.</p>
 
     {% if error %}
     <p class="error">{{ error }}</p>
@@ -84,6 +99,7 @@ def home():
         PAGE,
         results=None,
         scan_time=None,
+        target_input="127.0.0.1",
         ports_input="22 80 443 5000",
         error=None,
     )
@@ -91,38 +107,51 @@ def home():
 
 @app.route("/scan", methods=["POST"])
 def run_scan():
+    target_input = request.form.get("target", "").strip()
     ports_input = request.form.get("ports", "").strip()
 
     try:
-        ports = [int(value) for value in ports_input.split()]
+        target_ip = ipaddress.ip_address(target_input)
     except ValueError:
-        return render_template_string(
-            PAGE,
-            results=None,
-            scan_time=None,
-            ports_input=ports_input,
-            error="Enter port numbers separated by spaces.",
-        )
+        target_ip = None
 
-    if not ports:
-        error = "Enter at least one port."
-    elif len(ports) > 20:
-        error = "Enter no more than 20 ports per scan."
-    elif any(port < 1 or port > 65535 for port in ports):
-        error = "Ports must be between 1 and 65535."
+    if target_ip is None or target_ip.version != 4:
+        error = "Enter a valid IPv4 address."
+    elif not (
+        target_ip.is_loopback
+        or any(target_ip in network for network in PRIVATE_NETWORKS)
+    ):
+        error = "Target must be localhost or a private IPv4 address."
     else:
         error = None
+
+    if not error:
+        try:
+            ports = [int(value) for value in ports_input.split()]
+        except ValueError:
+            ports = []
+            error = "Enter port numbers separated by spaces."
+
+        if not error:
+            ports = list(dict.fromkeys(ports))
+            if not ports:
+                error = "Enter at least one port."
+            elif len(ports) > 20:
+                error = "Enter no more than 20 ports per scan."
+            elif any(port < 1 or port > 65535 for port in ports):
+                error = "Ports must be between 1 and 65535."
 
     if error:
         return render_template_string(
             PAGE,
             results=None,
             scan_time=None,
+            target_input=target_input,
             ports_input=ports_input,
             error=error,
         )
 
-    host = "127.0.0.1"
+    host = str(target_ip)
     results = []
 
     for port in ports:
@@ -136,10 +165,11 @@ def run_scan():
         PAGE,
         results=results,
         scan_time=scan_time,
+        target_input=target_input,
         ports_input=ports_input,
         error=None,
     )
 
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(host="127.0.0.1", debug=False)

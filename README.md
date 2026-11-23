@@ -1,10 +1,10 @@
 # NetShield
 
-A beginner-friendly Python project for checking selected TCP ports on this Kali Linux machine.
+A beginner-friendly Python project for checking selected TCP ports on localhost or one authorized private IPv4 host.
 
 ## Features
 
-- Scans localhost only: 127.0.0.1
+- Scans localhost or one private IPv4 address only
 - Shows results in a Flask dashboard
 - Saves dashboard scans in logs/scan_results.csv
 - Includes a command-line port checker
@@ -43,7 +43,7 @@ Dashboard scans are appended to logs/scan_results.csv.
 
 ## Safety
 
-This project checks only 127.0.0.1, which is this machine. Scan other systems only with their owner's permission.
+This project accepts localhost or one private IPv4 address. Only scan devices you own or have explicit permission to test; it does not scan address ranges.
 
 ## Generate a text report
 
