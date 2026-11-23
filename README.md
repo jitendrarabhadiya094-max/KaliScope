@@ -61,3 +61,7 @@ Run the ping-based reachability check for one localhost or private IPv4 address:
 
 A missing ping reply does not prove that a host is offline; it may block ping.
 Only check devices you own or have explicit permission to test.
+
+## Project report
+
+See PROJECT_REPORT.md for the project scope, design, verification, and limitations.
