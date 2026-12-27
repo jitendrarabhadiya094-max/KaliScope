@@ -3,6 +3,10 @@ venv/
 __pycache__/
 *.py[cod]
 
-# Generated scan data and reports
-logs/scan_results.csv
+# Generated scan data
+logs/
 reports/scan_report_*.txt
+
+# Backup files
+*.backup
+*.matrix-backup

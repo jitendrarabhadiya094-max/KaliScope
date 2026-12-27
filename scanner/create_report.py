@@ -3,7 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-LOG_FILE = PROJECT_DIR / "logs" / "scan_results.csv"
+LOG_FILE = PROJECT_DIR / "logs" / "scan_results_detailed.csv"
 REPORT_DIR = PROJECT_DIR / "reports"
 
 
@@ -44,7 +44,13 @@ def main():
 
         for row in latest_results:
             file.write(
-                f"- {row['host']}:{row['port']} — {row['status']}\n"
+                f"- Host: {row['host']} | "
+                f"Protocol: {row['protocol']} | "
+                f"Port: {row['port']} | "
+                f"Status: {row['status']} | "
+                f"Service: {row['service'] or 'N/A'} | "
+                f"Product: {row['product'] or 'N/A'} | "
+                f"Version: {row['version'] or 'N/A'}\n"
             )
 
     print(f"Report saved to: {report_path}")

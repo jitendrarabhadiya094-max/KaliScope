@@ -1,67 +1,134 @@
-# KaliScope
+# 🔐 KaliScope – Network Security Scanner
 
-A beginner-friendly Python project for checking selected TCP ports on localhost or one authorized private IPv4 host.
+KaliScope is a Python-based Network Security Scanner developed under GUJJU CYBERX. It features IPv4/IPv6 scanning, Nmap integration, and a Matrix-style dashboard.
 
-## Features
+## 🚀 Features
 
-- Scans localhost or one private IPv4 address only
-- Shows results in a Flask dashboard
-- Saves dashboard scans in logs/scan_results.csv
-- Includes a command-line port checker
+- Matrix-style hacker dashboard
+- Animated Matrix Digital Rain background
+- Neon green terminal interface
+- IPv4 and IPv6 support
+- Basic TCP Port Scanner
+- Nmap Scan with service and version detection
+- Host Discovery using ping
+- Detailed CSV scan logs
+- Automatic text report generation
+- One-touch Desktop Launcher
+- Maximum 20 selected TCP ports per scan
 
-## Requirements
+## 🛠 Technologies
+
+- Python
+- Flask
+- Nmap
+- python-nmap
+- HTML, CSS and JavaScript
+- CSV
+
+## 💻 Requirements
 
 - Kali Linux
 - Python 3
-- Flask
+- Nmap
+- Python virtual environment
 
-## Setup
+## 📦 Installation
 
-From the project folder, activate the virtual environment:
+Clone the repository:
 
+    git clone YOUR_GITHUB_REPOSITORY_URL
+    cd NetShield
+
+Create and activate virtual environment:
+
+    python3 -m venv venv
     source venv/bin/activate
 
-Install the required packages:
+Install dependencies:
 
     pip install -r requirements.txt
 
-## Run the dashboard
+Install Nmap:
 
-Start the dashboard:
+    sudo apt install nmap
+
+## ▶️ Run Dashboard
 
     python scanner/app.py
 
-Open http://127.0.0.1:5000 in Firefox and click Run scan. Stop the server by pressing Ctrl+C in its terminal.
+Open in browser:
 
-## Run the command-line checker
+    http://127.0.0.1:5000
 
-    python scanner/port_scanner.py --ports 22 5000 8080
+## 🔍 Basic Port Scanner
 
-## Scan results
+IPv4:
 
-Dashboard scans are appended to logs/scan_results.csv.
+    python scanner/port_scanner.py --host 127.0.0.1 --ports 22 80 443 5000
 
-## Safety
+IPv6:
 
-This project accepts localhost or one private IPv4 address. Only scan devices you own or have explicit permission to test; it does not scan address ranges.
+    python scanner/port_scanner.py --host ::1 --ports 22 80 443 5000
 
-## Generate a text report
+## 🌐 Host Discovery
 
-After a dashboard scan, run:
+IPv4:
+
+    python scanner/host_discovery.py 127.0.0.1
+
+IPv6:
+
+    python scanner/host_discovery.py ::1
+
+## 📊 Scan Reports
+
+Detailed scan results:
+
+    logs/scan_results_detailed.csv
+
+Generate text report:
 
     python scanner/create_report.py
 
-The timestamped report is saved in the reports folder.
+Reports are saved in:
 
-## Check one authorized host
+    reports/
 
-Run the ping-based reachability check for one localhost or private IPv4 address:
+## 🖥 Desktop Launcher
 
-    python scanner/host_discovery.py 10.0.2.15
+Double-click the KaliScope desktop icon to start the dashboard and open it in your browser.
 
-A missing ping reply does not prove that a host is offline; it may block ping.
-Only check devices you own or have explicit permission to test.
+## 📁 Project Structure
 
-## Project report
+    NetShield/
+    ├── logs/
+    ├── reports/
+    ├── scanner/
+    │   ├── app.py
+    │   ├── port_scanner.py
+    │   ├── host_discovery.py
+    │   ├── nmap_scanner.py
+    │   └── create_report.py
+    ├── run.sh
+    ├── requirements.txt
+    ├── README.md
+    └── PROJECT_REPORT.md
 
-See PROJECT_REPORT.md for the project scope, design, verification, and limitations.
+## 🔒 Safety and Limitations
+
+- Scan localhost or authorized private IP addresses only.
+- One target host per scan.
+- Maximum 20 selected TCP ports per scan.
+- No subnet-wide scanning.
+- No vulnerability exploitation.
+- Only scan systems you own or have explicit permission to test.
+
+## 📄 Project Report
+
+See `PROJECT_REPORT.md` for project scope, design, verification and limitations.
+
+---
+
+**Project:** KaliScope
+**Brand:** GUJJU CYBERX
+**Purpose:** Educational Network Security Project

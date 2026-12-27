@@ -1,3 +1,4 @@
+
 import argparse
 import ipaddress
 import subprocess
@@ -8,52 +9,72 @@ PRIVATE_NETWORKS = [
     ipaddress.ip_network("192.168.0.0/16"),
 ]
 
+IPV6_PRIVATE_NETWORK = ipaddress.ip_network("fc00::/7")
+
+
+def is_allowed_target(target):
+    if target.is_loopback:
+        return True
+
+    if isinstance(target, ipaddress.IPv4Address):
+        return any(target in network for network in PRIVATE_NETWORKS)
+
+    if isinstance(target, ipaddress.IPv6Address):
+        return target in IPV6_PRIVATE_NETWORK
+
+    return False
+
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Check whether one authorized private IPv4 host responds to ping."
+        description="Check one authorized private IPv4 or IPv6 host."
     )
+
     parser.add_argument(
         "target",
-        help="One IPv4 address, such as 127.0.0.1 or 10.0.2.15",
+        help="One authorized IPv4 or IPv6 address."
     )
+
     args = parser.parse_args()
 
     try:
         target = ipaddress.ip_address(args.target)
     except ValueError:
-        parser.error("Enter a valid IPv4 address.")
+        parser.error("Enter a valid IPv4 or IPv6 address.")
 
-    if target.version != 4:
-        parser.error("Only IPv4 addresses are supported.")
+    if not is_allowed_target(target):
+        parser.error("Use localhost or one private IP address.")
 
-    allowed = target.is_loopback or any(
-        target in network for network in PRIVATE_NETWORKS
-    )
-    if not allowed:
-        parser.error("Use localhost or one private IPv4 address.")
+    command = ["ping"]
+
+    if target.version == 6:
+        command.append("-6")
+
+    command.extend(["-c", "1", "-W", "1", str(target)])
 
     print(f"Pinging one host: {target}")
 
     try:
         result = subprocess.run(
-            ["ping", "-c", "1", "-W", "1", str(target)],
+            command,
             capture_output=True,
             text=True,
             timeout=3,
             check=False,
         )
+
     except FileNotFoundError:
         print("The ping command was not found on this system.")
         return
+
     except subprocess.TimeoutExpired:
-        print("No ping reply in time. The host may be offline or block ping.")
+        print("Ping timed out. Host may be offline or block ping.")
         return
 
     if result.returncode == 0:
-        print("Ping reply received: the host appears reachable.")
+        print("Ping reply received: host appears reachable.")
     else:
-        print("No ping reply. The host may be offline or block ping.")
+        print("No ping reply. Host may be offline or block ping.")
 
 
 if __name__ == "__main__":
